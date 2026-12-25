@@ -53,8 +53,15 @@ Run the full quality bar locally. All of it must be green:
 uv run ruff check src tests     # lint (line length 110)
 uv run mypy src                 # types
 uv run pytest                   # tests (deterministic core; models are opt-in)
-uv run pip-licenses --fail-on='GPL;AGPL;LGPL;SSPL' --partial-match   # license gate
+uv run pip-licenses --fail-on='GPL;AGPL;LGPL;SSPL' --partial-match --ignore-packages tld   # license gate
 ```
+
+The license gate is the same command CI runs. It excludes `tld` by name instead of loosening
+the gate: tld is licensed `MPL-1.1 OR GPL-2.0-only OR LGPL-2.1-or-later`, and with an OR
+expression the consumer elects the license. citeproof elects MPL-1.1 (weak file-level copyleft,
+which is permitted; certifi is already MPL). Without the exclusion, `--partial-match` would fail
+on the GPL options citeproof did not elect. tld is a hard dependency of courlan, which trafilatura
+depends on. If tld ever drops the MPL option, remove the exclusion and the dependency.
 
 - **Add tests** for any behavior change. The binder is built test-first.
 - **A change to the verify, decompose, or cite-gate logic** must keep the gate honest: never cite a
