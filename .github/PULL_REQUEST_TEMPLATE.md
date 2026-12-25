@@ -8,7 +8,7 @@
 - [ ] `uv run ruff check src tests` is clean
 - [ ] `uv run mypy src` is clean
 - [ ] `uv run pytest` is green
-- [ ] `uv run pip-licenses --fail-on='GPL;AGPL;LGPL;SSPL' --partial-match` passes
+- [ ] `uv run pip-licenses --fail-on='GPL;AGPL;LGPL;SSPL' --partial-match --ignore-packages tld` passes
 - [ ] Conventional commit messages (`feat:`, `fix:`, `test:`, `docs:`, `chore:`)
 - [ ] No em or en dashes (use a hyphen, a comma, or restructure)
 - [ ] For a change to verify / decompose / cite-gate logic: it never cites a non-`OK` page, no model

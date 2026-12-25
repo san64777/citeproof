@@ -23,7 +23,7 @@ COPY src ./src
 RUN uv sync --no-dev --extra binder --extra app
 
 # 2) MiniCheck (git-only; cannot be locked). Installed into the same venv.
-RUN uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"
+RUN uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@b58b9fa69acbd1015ec970fa65dd752413a053d2"
 
 # 3) The sentence tokenizer the binder needs at run time.
 RUN uv run --no-sync python -c "import nltk; nltk.download('punkt_tab')"

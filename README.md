@@ -85,7 +85,10 @@ logs; a query works once the `ollama-init` step finishes pulling. GPU access nee
 
 - Python 3.12+ and [uv](https://docs.astral.sh/uv/)
 - [Ollama](https://ollama.com/) for the local writer model: `ollama pull qwen3:8b`
-- Node.js (optional) for high-fidelity snapshots via the SingleFile CLI
+- Node.js 24+ (optional), only for `citeproof.snapshot.snapshot_url`, which takes high-fidelity
+  snapshots by running the pinned `single-file-cli@2.39.0` through `npx`. `npx` and SingleFile both
+  run under the first `node` on your `PATH`, so check `node --version` (`npx --version` prints npm's
+  version). The web app does not need it: its receipts snapshot the fetched page bytes.
 
 **2. Install**
 
@@ -94,7 +97,7 @@ git clone https://github.com/san64777/citeproof
 cd citeproof
 uv sync --extra binder --extra app          # binder = the entailment models; app = the web UI
 # MiniCheck (the primary entailment model) is not on PyPI - install it from source:
-uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"
+uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@b58b9fa69acbd1015ec970fa65dd752413a053d2"
 uv run python -c "import nltk; nltk.download('punkt_tab')"
 ```
 
