@@ -85,7 +85,10 @@ logs; a query works once the `ollama-init` step finishes pulling. GPU access nee
 
 - Python 3.12+ and [uv](https://docs.astral.sh/uv/)
 - [Ollama](https://ollama.com/) for the local writer model: `ollama pull qwen3:8b`
-- Node.js (optional) for high-fidelity snapshots via the SingleFile CLI
+- Node.js 24+ (optional), only for `citeproof.snapshot.snapshot_url`, which takes high-fidelity
+  snapshots by running the pinned `single-file-cli@2.39.0` through `npx`. `npx` and SingleFile both
+  run under the first `node` on your `PATH`, so check `node --version` (`npx --version` prints npm's
+  version). The web app does not need it: its receipts snapshot the fetched page bytes.
 
 **2. Install**
 

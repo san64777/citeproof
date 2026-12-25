@@ -91,10 +91,12 @@ def snapshot_url(
     """
     assert_safe_url(url)
     if not singlefile_available():
-        raise SnapshotError("SingleFile CLI unavailable: npx not on PATH (install Node.js)")
+        raise SnapshotError("SingleFile CLI unavailable: npx not on PATH (install Node.js 24 or newer)")
     out_dir.mkdir(parents=True, exist_ok=True)
     tmp = out_dir / f"snap-{int(time.time() * 1000)}.html"
-    cmd = ["npx", "--yes", "single-file-cli", url, str(tmp), "--remove-scripts=true"]
+    # Pinned for reproducible snapshots (bump deliberately); 2.39.0 needs Node.js >= 24 first on PATH.
+    # --block-scripts is SingleFile 2.x's option for stripping scripts (on by default; explicit here).
+    cmd = ["npx", "--yes", "single-file-cli@2.39.0", url, str(tmp), "--block-scripts=true"]
     if browser_path:
         cmd.append(f"--browser-executable-path={browser_path}")
     try:
