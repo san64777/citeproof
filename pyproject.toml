@@ -42,7 +42,7 @@ dependencies = [
 #
 # VERIFIED (2026-06-08): there is NO `minicheck` / `MiniCheck` distribution on PyPI. The MiniCheck
 # package is installed from source, e.g.
-#   uv pip install "git+https://github.com/Liyan06/MiniCheck.git"
+#   uv pip install "git+https://github.com/Liyan06/MiniCheck.git@b58b9fa69acbd1015ec970fa65dd752413a053d2"
 # (MiniCheck-RoBERTa-Large checkpoint is MIT). A git URL is intentionally NOT listed as a hard
 # requirement here because a non-PyPI requirement breaks uv's universal lock and would make the
 # DEFAULT `uv sync` fail. So `minicheck` is a documented install step, not a resolved dep.

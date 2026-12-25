@@ -94,7 +94,7 @@ git clone https://github.com/san64777/citeproof
 cd citeproof
 uv sync --extra binder --extra app          # binder = the entailment models; app = the web UI
 # MiniCheck (the primary entailment model) is not on PyPI - install it from source:
-uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"
+uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@b58b9fa69acbd1015ec970fa65dd752413a053d2"
 uv run python -c "import nltk; nltk.download('punkt_tab')"
 ```
 

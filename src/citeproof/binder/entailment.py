@@ -70,7 +70,7 @@ class MiniCheckEntailment:
         #   - import: `from minicheck.minicheck import MiniCheck`.
         #   - score(docs=, claims=) -> (pred_label, raw_prob, _, _); raw_prob is the support prob.
         #   - install (NOT on PyPI, so a documented step, not a locked dep; see pyproject):
-        #       uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"
+        #       uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@b58b9fa69acbd1015ec970fa65dd752413a053d2"
         #   - LIVE-VERIFIED (wired + scored on an RTX 3060): clean-entail ~0.98, unrelated ~0.10,
         #     not-entailed ~0.10, near-miss-number ~0.03. Needs `accelerate` (transformers 5.x
         #     device_map) and the nltk 'punkt_tab' resource (fetched below).
@@ -82,7 +82,7 @@ class MiniCheckEntailment:
                 "MiniCheckEntailment requires the optional 'binder' deps plus the MiniCheck package. "
                 "Install with:\n"
                 "  uv sync --extra binder\n"
-                '  uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@main"'
+                '  uv pip install "minicheck @ git+https://github.com/Liyan06/MiniCheck.git@b58b9fa69acbd1015ec970fa65dd752413a053d2"'
             ) from exc
 
         # MiniCheck tokenizes with nltk; newer nltk needs 'punkt_tab' (it ships 'punkt' only). Fetch
